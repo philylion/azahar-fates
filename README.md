@@ -1,6 +1,6 @@
 # Azahar for Fire Emblem Fates
 
-This unofficial fork reproduces a Windows x64 build used with **Fire Emblem Fates Special Edition (USA)**, title ID `0004000000179800`. It keeps Azahar 2126.1 as a workaround for a startup stall with RomFS mods and includes two upstream backports. The cause of the stall remains open in [Azahar issue #3030](https://github.com/azahar-emu/azahar/issues/3030).
+This unofficial fork reproduces a Windows x64 build used to support RomFS folder. It keeps Azahar 2126.1 as a workaround for a startup stall with RomFS mods and includes two upstream backports. The cause of the stall remains open in [Azahar issue #3030](https://github.com/azahar-emu/azahar/issues/3030).
 
 **Build branch `fates-2126.1`.** The `master` branch is an unmodified upstream snapshot. Bring your own game and any mods you use.
 
