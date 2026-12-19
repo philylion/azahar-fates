@@ -2,7 +2,23 @@
 
 This unofficial fork reproduces a Windows x64 build used with **Fire Emblem Fates Special Edition (USA)**, title ID `0004000000179800`. It keeps Azahar 2126.1 as a workaround for a startup stall with RomFS mods and includes two upstream backports. The cause of the stall remains open in [Azahar issue #3030](https://github.com/azahar-emu/azahar/issues/3030).
 
-**Build branch `fates-2126.1`.** The `master` branch is an unmodified upstream snapshot. This fork provides emulator source only. Bring your own game and any mods you use.
+**Build branch `fates-2126.1`.** The `master` branch is an unmodified upstream snapshot. Bring your own game and any mods you use.
+
+## Download for Windows x64
+
+[**Download the Windows ZIP**](https://github.com/philylion/azahar-fates/releases/download/fates-2126.1-r1/Azahar-Fates-2126.1-Windows-x64.zip) · [Release notes, source and checksums](https://github.com/philylion/azahar-fates/releases/tag/fates-2126.1-r1) · [Build it yourself](#build-on-windows-x64)
+
+Extract the complete ZIP. Keep the DLLs, plugins, `scripting` and `qt.conf` beside `azahar.exe`. For a fresh portable setup, create an empty `user` folder beside the executable before you start it.
+
+If your HD pack already has an `Azahar\user` folder, copy the extracted program files into that **Azahar** folder. Keep the existing **user** folder. Back up your saves with the emulator closed before changing builds. Follow the pack's instructions to prepare its mods.
+
+The download is the original 2126.1 build with the two backports described below. Its ten patched source files match this fork. A build from Git embeds a revision identifier and has a different checksum. See [BUILD-WINDOWS.txt](https://github.com/philylion/azahar-fates/releases/download/fates-2126.1-r1/BUILD-WINDOWS.txt) for instructions pinned to the release.
+
+Windows ZIP SHA-256
+
+```text
+8c5244cc778a9c6535622577bf64e43730e1586ecd95274e4c38463c3fa041dc
+```
 
 ## Build on Windows x64
 
