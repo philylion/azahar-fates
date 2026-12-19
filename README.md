@@ -1,141 +1,64 @@
-![Azahar Emulator](https://azahar-emu.org/resources/images/logo/azahar-name-and-logo.svg)
+# Azahar for Fire Emblem Fates
 
-![Current Release](https://img.shields.io/github/v/release/azahar-emu/azahar?label=Current%20Release)
-![Current Prerelease](https://img.shields.io/github/v/release/azahar-emu/azahar?include_prereleases&label=Current%20Prerelease)
+This unofficial fork reproduces a Windows x64 build used with **Fire Emblem Fates Special Edition (USA)**, title ID `0004000000179800`. It keeps Azahar 2126.1 as a workaround for a startup stall with RomFS mods and includes two upstream backports. The cause of the stall remains open in [Azahar issue #3030](https://github.com/azahar-emu/azahar/issues/3030).
 
-![GitHub Downloads](https://img.shields.io/github/downloads/azahar-emu/azahar/total?logo=github&label=GitHub%20Downloads)
-![Google Play Downloads](https://playbadges.pavi2410.com/badge/downloads?id=io.github.lime3ds.android&pretty&label=Play%20Store%20Downloads)
-![Flathub Downloads](https://img.shields.io/flathub/downloads/org.azahar_emu.Azahar?logo=flathub&label=Flathub%20Downloads)
-![CI Build Status](https://github.com/azahar-emu/azahar/actions/workflows/build.yml/badge.svg)
+**Build branch `fates-2126.1`.** The `master` branch is an unmodified upstream snapshot. This fork provides emulator source only. Bring your own game and any mods you use.
 
-<b>Azahar</b> is an open-source 3DS emulator project based on Citra.
+## Build on Windows x64
 
-It was created from the merging of PabloMK7's Citra fork and the Lime3DS project, both of which emerged shortly after Citra was taken down.
+Install [Git for Windows](https://gitforwindows.org/), [Python 3](https://www.python.org/downloads/windows/) with `python.exe` on PATH, and [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows). In **Visual Studio 2022** or **Build Tools 2022**, install **Desktop development with C++** with these components.
 
-The goal of this project is to be the de-facto platform for future development.
+* MSVC v143 x64/x86 build tools
+* Windows 10 or 11 SDK
+* C++ CMake tools for Windows, including Ninja
 
-# Installation
+Open PowerShell in a short writable path, such as `C:\dev`. Clone with submodules so Git fetches the pinned dependencies. GitHub's **Download ZIP** omits them.
 
-### Windows
-
-Azahar is available as both an installer and a zip archive.
-
-Download the latest release in your preferred format from the [Releases](https://github.com/azahar-emu/azahar/releases) page.
-
-If you are unsure of whether you want to use MSVC or MSYS2, use MSYS2.
-
----
-
-### MacOS
-
-To download a build that will work on all Macs, you can download the `macos-universal` build on the [Releases](https://github.com/azahar-emu/azahar/releases) page.
-
-Alternatively, if you wish to download a build specifically for your Mac, you can choose either:
-
-- `macos-arm64` for Apple Silicon Macs
-- `macos-x86_64` for Intel Macs
-
----
-
-### Android
-
-There are two variants of Azahar available on Android, those being the Vanilla and Google Play builds.
-
-The Vanilla build is technically superior, as it uses an alternative method of file management which is faster, but isn't permitted on the Google Play store.
-
-For most users, we currently recommended downloading Azahar on Android via the Google Play Store for ease of accessibility:
-
-<a href='https://play.google.com/store/apps/details?id=io.github.lime3ds.android'><img width='180' alt='Get it on Google Play' src='https://raw.githubusercontent.com/pioug/google-play-badges/06ccd9252af1501613da2ca28eaffe31307a4e6d/svg/English.svg'/></a>
-
-Alternatively, you can install the app using Obtainium, allowing you to use the Vanilla variant:
-1. Download and install Obtainium from [here](https://github.com/ImranR98/Obtainium/releases) (use the file named `app-release.apk`)
-2. Open Obtainium and click 'Add App'
-3. Type `https://github.com/azahar-emu/azahar` into the 'App Source URL' section
-4. Click 'Add'
-5. Click 'Install', and select the preferred variant
-
-If you wish, you can also simply install the latest APK from the [Releases](https://github.com/azahar-emu/azahar/releases) page.
-
-Keep in mind that you will not recieve automatic updates when installing via the APK.
-
----
-
-### Linux
-
-The recommended format for using Azahar on Linux is the Flatpak available on Flathub:
-
-<a href='https://flathub.org/apps/org.azahar_emu.Azahar'><img width='180' alt='Download on Flathub' src='https://dl.flathub.org/assets/badges/flathub-badge-en.png'/></a>
-
-Azahar is also available as an AppImage on the [Releases](https://github.com/azahar-emu/azahar/releases) page.
-
-There are two variants of the AppImage available, those being `azahar.AppImage` and `azahar-wayland.AppImage`.
-
-If you are unsure of which variant to use, we recommend using the default `azahar.AppImage`. This is because of upstream issues in the Wayland ecosystem which may cause problems when running the emulator (e.g. [#1162](https://github.com/azahar-emu/azahar/issues/1162)).
-
-Unless you explicitly require native Wayland support (e.g. you are running a system with no Xwayland), the non-Wayland variant is recommended.
-
-The Flatpak build of Azahar also has native Wayland support disabled by default. If you require native Wayland support, it can be enabled using [Flatseal](https://flathub.org/en/apps/com.github.tchx84.Flatseal).
-
-# Build instructions
-
-Please refer this repository's [wiki](https://github.com/azahar-emu/azahar/wiki/Building-From-Source) for build instructions
-
-# How can I contribute?
-
-### Pull requests
-
-If you want to implement a change and have the technical capability to do so, we would be happy to accept your contributions.
-
-If you are contributing a new feature, it is highly suggested that you first make a Feature Request issue to discuss the addition before writing any code. This is to ensure that your time isn't wasted working on a feature which isn't deemed appropriate for the project.
-
-After creating a pull request, please don't repeatedly merge `master` into your branch. A maintainer will update the branch for you if/ when it is appropriate to do so.
-
-### Language translations
-
-Additionally, we are accepting language translations on [Transifex](https://app.transifex.com/azahar/azahar). If you know a non-english language listed on our Transifex page, please feel free to contribute.
-
-> [!NOTE]
-> We are not currently accepting new languages for translation. Please do not request for new languages or language variants to be added.
-
-### Compatibility reports
-
-Even if you don't wish to contribute code or translations, you can help the project by reporting game compatibility data to our compatibility list.
-
-To do so, simply read https://github.com/azahar-emu/compatibility-list/blob/master/CONTRIBUTING.md and follow the instructions.
-
-Contributing compatibility data helps more accurately reflect the current capabilities of the emulator, so it would be highly appreciated if you could go through the reporting process after completing a game.
-
-# Minimum requirements
-
-Below are the minimum requirements to run Azahar:
-
-### Desktop
-
-```
-Operating System: Windows 10 (64-bit), MacOS 13.4 (Ventura), or modern 64-bit Linux
-CPU: x86-64/ARM64 CPU (Windows for ARM not supported).
-     Single core performance higher than 1,800 on Passmark.
-     SSE4.2 required on x86_64.
-GPU: OpenGL 4.3 or Vulkan 1.1 support
-Memory: 2GB of RAM. 4GB is recommended
-```
-### Android
-
-```
-Operating System: Android 10.0+ (64-bit)
-CPU: Snapdragon 835 SoC or better
-GPU: OpenGL ES 3.2 or Vulkan 1.1 support
-Memory: 2GB of RAM. 4GB is recommended
+```powershell
+git clone -c core.autocrlf=false --branch fates-2126.1 --recurse-submodules --shallow-submodules https://github.com/philylion/azahar-fates.git
+cd azahar-fates
+pwsh -NoProfile -File .\build-windows.ps1
 ```
 
-# What's next?
+The [build script](build-windows.ps1) locates Visual Studio 2022, runs CMake and builds the Release bundle with Ninja. The first build needs internet access for Qt 6.10.3 and other dependencies. Both OpenGL and Vulkan are enabled. Use `-Jobs 2` to reduce memory use or `-QtRoot C:\Qt\6.10.3\msvc2022_64` to use an existing Qt installation with Multimedia, SVG and Linguist tools.
 
-We share public roadmaps for upcoming releases in the form of GitHub milestones.
+1. Copy **all of `build-fates\bundle`** to a separate folder. Keep the DLLs, plugins and `qt.conf` beside the executable.
+2. For an isolated profile, create an empty `user` folder next to `azahar.exe` before launching. Back up your saves before testing. Use copies when comparing versions.
+3. Run `azahar.exe` from that folder. Git builds display a commit identifier. The built-in update checker points to upstream releases. To stay on this branch, update the checkout and rebuild.
 
-You can find these at https://github.com/azahar-emu/azahar/milestones.
+If dependencies are missing, run `git submodule update --init --recursive` in the checkout. After pulling updates, run the same command before rebuilding. The tested toolchain uses MSVC 14.44, Windows SDK 10.0.26100.0, CMake 3.31 and Ninja 1.12.
 
-# Join the conversation
+## What changed
 
-We have a community Discord server where you can chat about the project, keep up to date with the latest announcements, or coordinate emulator development.
+| Source | Scope |
+| --- | --- |
+| [Azahar 2126.1](https://github.com/azahar-emu/azahar/releases/tag/2126.1) | Base revision `26e608f6f`, including its original mod-loading behavior. |
+| [#2648](https://github.com/azahar-emu/azahar/commit/f2a1487497382bc94283b8467e5d592eaa9a6f58) by PabloMK7 | All nine files from the 2126.2 fix for [GHSA-h74v-5mw8-qg8r](https://github.com/azahar-emu/azahar/security/advisories/GHSA-h74v-5mw8-qg8r). Later upstream fixes are outside this backport. |
+| [#2688](https://github.com/azahar-emu/azahar/pull/2688) by nal532 | Only [`ValidateSurface`](src/video_core/rasterizer_cache/rasterizer_cache.h#L965-L1045). It reacquires surface references after a synchronous custom upload can grow the cache. The asynchronous callback and other cache changes are excluded. |
 
-Join at https://discord.gg/4ZjMpAp3M6
+### Two separate symptoms
+
+* **Startup stall on 2127.1.1.** In [#3030](https://github.com/azahar-emu/azahar/issues/3030), the game progressed with no `romfs` folder and stalled with an empty one. Both runs had HD textures and `code.ips` enabled. A clean-install test is still needed to isolate their effects. The stalled runs were stopped manually.
+* **Intermittent My Castle exit on 2126.1.** The graphics backport targets this separate problem. In a small local comparison using the same Conquest save, unmodified 2126.1 reached Inventory in 10 of 12 launches and the graphics-only build in 12 of 12. Those results predate the combined build. Start with standard texture loading and leave asynchronous loading and preloading off to match that test.
+
+The [2127.1.1 release](https://github.com/azahar-emu/azahar/releases/tag/2127.1.1) already contains the [same validation function](https://github.com/azahar-emu/azahar/blob/2127.1.1/src/video_core/rasterizer_cache/rasterizer_cache.h#L1006-L1086). The LayeredFS and RomFS reader implementations and headers differ only in license comments. Both [this branch](src/core/file_sys/ncch_container.cpp#L643-L650) and [2127.1.1](https://github.com/azahar-emu/azahar/blob/2127.1.1/src/core/file_sys/ncch_container.cpp#L669-L676) select LayeredFS when the directory exists. Other changes include ROM bundle support and loader updates. The comparison alone cannot tell us which change caused the stall.
+
+### Inspect the source
+
+The second backport, `43ee25905`, is the exact emulator source snapshot before the fork's build script and documentation. To compare the ten changed files with the original base or review the differences from stable, run these commands from this clone.
+
+```powershell
+git fetch https://github.com/azahar-emu/azahar.git tag 2126.1 tag 2127.1.1
+git diff --stat 2126.1 43ee25905
+git diff 2127.1.1 43ee25905 -- src/core/file_sys src/core/loader src/video_core/rasterizer_cache
+```
+
+## Credits and license
+
+Credit goes to the Citra and Azahar contributors and the upstream patch authors. See the [original README](README-upstream.md), [license](license.txt) and individual file notices. Additional attribution for [`thread_queue_list.h`](src/common/thread_queue_list.h) follows [upstream #2632](https://github.com/azahar-emu/azahar/commit/2a2add667078137ed86473b3dc4dc36b544925a3).
+
+> Copyright 2014 PPSSPP Project
+>
+> Licensed under GPLv2 or any later version
+
+OpenAI Codex assisted with reconstructing the two existing backports, the build script, comparison and documentation.
